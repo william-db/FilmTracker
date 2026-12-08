@@ -17,7 +17,7 @@ body {
     max-height: 250px;
 }
 
-.film-wrapper img {
+.film-poster-wrapper img {
     height: 100%;
     border-width: 2px;
     border-color: black;
@@ -25,10 +25,13 @@ body {
     border-style: solid;
 }
 
+.film-wrapper div{
+    display: flex;
+}
+
 .film-wrapper > div{
     height: 80%;
     margin: 15px;
-    display: flex;
     align-items: center;
 }
 
@@ -59,4 +62,15 @@ body {
     aspect-ratio: 1 / 1;
     background-color: gray;
     border-radius: 5px;
+}
+
+.film-stars {
+    justify-content: center;
+    align-content: space-between;
+}
+
+.film-stars img {
+    width: 15%;
+    padding-left: 1%;
+    padding-right: 1%;
 }
