@@ -1,0 +1,62 @@
+body {
+    background-color: rgb(69, 69, 69);
+}
+
+.film-box {
+    display: flex;
+    width: 100%;
+    border-radius: 10px;
+    background-color: dimgray;
+}
+
+.film-wrapper {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    margin: 10px;
+    max-height: 250px;
+}
+
+.film-wrapper img {
+    height: 100%;
+    border-width: 2px;
+    border-color: black;
+    border-radius: 5px;
+    border-style: solid;
+}
+
+.film-wrapper > div{
+    height: 80%;
+    margin: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.film-details {
+    flex-flow: row wrap;
+    justify-content:flex-start;
+}
+
+.film-title {
+    padding-right: 10px;
+    color: whitesmoke;
+    font-weight: bold;
+    font-size: xx-large;
+}
+
+.film-dir {
+    color: lightgrey;
+}
+
+.film-desc {
+    width: 100%;
+    height: 60%;
+    text-wrap: wrap;
+    color: lightgrey;
+}
+
+.film-personal {
+    aspect-ratio: 1 / 1;
+    background-color: gray;
+    border-radius: 5px;
+}

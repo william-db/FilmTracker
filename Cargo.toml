@@ -1,6 +1,13 @@
 [package]
-name = "FilmTracker"
+name = "film_tracker"
 version = "0.1.0"
+authors = ["William Bowker"]
+license = "MIT/Apache-2.0"
+repository = "https://github.com/william-db/FilmTracker"
 edition = "2024"
 
+[lib]
+crate-type = ["cdylib"]
+
 [dependencies]
+wasm-bindgen = "0.2"
