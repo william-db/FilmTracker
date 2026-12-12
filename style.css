@@ -8,7 +8,7 @@ div {
     display: flex;
 }
 
-.film-list {
+#film-list {
     width: 1000px;
     flex-direction: column;
 }
