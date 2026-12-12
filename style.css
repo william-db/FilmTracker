@@ -1,17 +1,27 @@
 body {
     background-color: rgb(69, 69, 69);
+    display: flex;
+    justify-content: center;
+}
+
+div {
+    display: flex;
+}
+
+.film-list {
+    width: 1000px;
+    flex-direction: column;
 }
 
 .film-box {
-    display: flex;
     width: 100%;
     border-radius: 10px;
+    margin-bottom: 10px;
     background-color: dimgray;
 }
 
 .film-wrapper {
     width: 100%;
-    display: flex;
     align-items: center;
     margin: 10px;
     max-height: 250px;
@@ -26,7 +36,6 @@ body {
 }
 
 .film-wrapper div{
-    display: flex;
 }
 
 .film-wrapper > div{
@@ -38,11 +47,19 @@ body {
 .film-details {
     flex-flow: row wrap;
     justify-content:flex-start;
+    width: stretch;
 }
 
 .film-title {
     padding-right: 10px;
     color: whitesmoke;
+    font-weight: bold;
+    font-size: xx-large;
+}
+
+.film-year {
+    padding-right: 10px;
+    color: lightgray;
     font-weight: bold;
     font-size: xx-large;
 }
@@ -65,8 +82,8 @@ body {
 }
 
 .film-stars {
+    /* align-self: flex-start; */
     justify-content: center;
-    align-content: space-between;
 }
 
 .film-stars img {
