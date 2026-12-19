@@ -1,6 +1,9 @@
 import init from "./pkg/film_tracker.js"
 import * as lib from "./pkg/film_tracker.js"
-init();
+
+init().then(() => {
+    // alert(lib.get_first_film());
+});
 
 function add_large_list_film(title) {
     let list = document.getElementById("film-list");
@@ -41,7 +44,7 @@ function add_tile_film(title) {
     let poster_img = document.createElement("img");
     poster_img.setAttribute("src", "imgs\\" + title.replaceAll(" ", "_") + ".jpg");
     let poster = createDiv("film-poster-wrapper", "", [poster_img])
-    
+
     let wrapper = createDiv("film-wrapper", "", [poster, details]);
     list.appendChild(wrapper);
 }
