@@ -2,6 +2,8 @@ import init from "./pkg/film_tracker.js"
 import * as lib from "./pkg/film_tracker.js"
 
 init().then(() => {
+    add_tile_film("Cléo de 5 à 7")
+    lib.add_tile_film("Cléo de 5 à 7")
     // alert(lib.get_first_film());
 });
 
@@ -60,5 +62,3 @@ function createDiv(elem_class = "", elem_id = "", children = []) {
     });
     return new_div;
 }
-
-window.onload = add_tile_film("Cléo de 5 à 7");
