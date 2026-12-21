@@ -42,12 +42,11 @@ div {
 }
 
 .film-wrapper > div{
-    
-    align-items: center;
     border-radius: 5px;
 }
 
 .film-details {
+    align-items: center;
     transition: .5s ease;
     width: 90%;
     padding-left: 5%;
@@ -55,10 +54,17 @@ div {
     height: 100%;
     position: absolute;
     flex-flow: column;
-    justify-content: flex-start;
+    justify-content: space-evenly;
     opacity: 0;
     font-size: 1em;
 }
+
+.film-info {
+    flex-flow: column;
+    align-items: center;
+    font-size: 1em;
+}
+
 
 .film-wrapper:hover .film-details {
     opacity: 1;
@@ -92,11 +98,19 @@ div {
 .film-stars {
     /* align-self: flex-start; */
     justify-content: center;
-    aspect-ratio: 1 / .15;
+    aspect-ratio: 1 / .17;
+    background-color: rgb(69, 69, 69);
+    padding: 5px 0;
+    width: 90%;
+    border-radius: 5px;
+    justify-self: flex-end;
 }
 
 .film-stars img {
-    width: 15%;
-    padding-left: 1%;
-    padding-right: 1%;
+    width: 17%;
+    padding: 0% 1%;
+}
+
+.film-star-filled {
+    filter: invert(1);
 }
