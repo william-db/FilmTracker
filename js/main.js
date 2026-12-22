@@ -3,57 +3,15 @@ import * as lib from "../pkg/film_tracker.js"
 
 init().then(() => {
     lib.load_tile_films();
+    const button = document.querySelector('button');
 });
 
-// function add_large_list_film(title) {
-//     let list = document.getElementById("film-list");
-//     let title_wrapper = createDiv("film-title");
-//     title_wrapper.append(title);
-//     let year = createDiv("film-year");
-//     let director = createDiv("film-dir");
-//     let description = createDiv("film-desc");
-//     let details = createDiv("film-details", [title_wrapper, year, director, description]);
-//     let poster_img = document.createElement("img");
-//     poster_img.setAttribute("src", "imgs\\" + title.replaceAll(" ", "_") + ".jpg");
-//     let poster = createDiv("film-poster-wrapper", [poster_img])
-//     let stars = new Array(5);
-//     for (let i = 0; i < 5; i++) {
-//         stars[i] = document.createElement("img");
-//         stars[i].setAttribute("src", "imgs\\star.png");
-//     }
-//     let star_wrapper = createDiv("film-stars", stars);
-//     let personal = createDiv("film-personal", [star_wrapper]);
-//     let wrapper = createDiv("film-wrapper", [poster, details, personal]);
-//     let box = createDiv("film-box", [wrapper]);
-//     list.appendChild(box);
-// }
+const tile = document.getElementById('tile-button');
+tile.addEventListener('click', function () {
+    document.getElementById("list-css").setAttribute("href", "/css/tile_list-min.css")
+});
 
-// function add_tile_film(title) {
-//     let list = document.getElementById("film-list");
-//     let title_wrapper = createDiv("film-title");
-//     title_wrapper.append(title);
-//     let year = createDiv("film-year");
-//     let director = createDiv("film-dir");
-//     let stars = new Array(5);
-//     for (let i = 0; i < 5; i++) {
-//         stars[i] = document.createElement("img");
-//         stars[i].setAttribute("src", "imgs\\star.png");
-//     }
-//     let star_wrapper = createDiv("film-stars", "", stars);
-//     let details = createDiv("film-details", "", [title_wrapper, year, director, star_wrapper]);
-//     let poster_img = document.createElement("img");
-//     poster_img.setAttribute("src", "imgs\\" + title.replaceAll(" ", "_") + ".jpg");
-//     let poster = createDiv("film-poster-wrapper", "", [poster_img])
-    
-//     let wrapper = createDiv("film-wrapper", "", [poster, details]);
-//     list.appendChild(wrapper);
-// }
-
-// function createDiv(elem_class = "", children = []) {
-//     let new_div = document.createElement("div");
-//     new_div.setAttribute("class", elem_class);
-//     children.forEach(child => {
-//         new_div.append(child);
-//     });
-//     return new_div;
-// }
+const large = document.getElementById('large-button');
+large.addEventListener('click', function () {
+    document.getElementById("list-css").setAttribute("href", "/css/large_list-min.css")
+});

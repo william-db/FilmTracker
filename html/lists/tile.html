@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8" />
-    <link href="/css/tile_list-min.css" rel="stylesheet" type="text/css">
+    <link href="/css/tile_list-min.css" rel="stylesheet" type="text/css" id="list-css">
     <script type="module" src="/js/main.js" defer></script>
     <title>Tiles - Film Tracker</title>
 </head>
@@ -20,7 +20,10 @@
 
     <div id="content">
         <div class="center-content">
-            <div class="list-settings"></div>
+            <div class="list-settings">
+                <button id="tile-button">Tile</button>
+                <button id="large-button">Large</button>
+            </div>
             <div id="film-list"></div>
         </div>
 
