@@ -1,5 +1,5 @@
-import init from "./pkg/film_tracker.js"
-import * as lib from "./pkg/film_tracker.js"
+import init from "../pkg/film_tracker.js"
+import * as lib from "../pkg/film_tracker.js"
 
 init().then(() => {
     lib.load_tile_films();

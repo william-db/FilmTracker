@@ -57,7 +57,7 @@ fn create_tile_film(film: Film) -> Result<(), JsValue> {
         stars
             .last()
             .expect("hmm?")
-            .set_attribute("src", "imgs\\star.png")?;
+            .set_attribute("src", "../imgs\\star.png")?;
         if i <= film.rating {
             stars
             .last()
@@ -79,7 +79,7 @@ fn create_tile_film(film: Film) -> Result<(), JsValue> {
     let poster_img = document.create_element("img")?;
     poster_img.set_attribute(
         "src",
-        format!("imgs\\{}.jpg", film.title.replace(" ", "_")).as_str(),
+        format!("../imgs\\{}.jpg", film.title.replace(" ", "_")).as_str(),
     )?;
     let poster = create_div(&document, "film-poster-wrapper", Some(vec![poster_img]))?;
 
