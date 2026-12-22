@@ -1,0 +1,27 @@
+@use 'colors';
+
+#navbar {
+    display: flex;
+    background-color: #111;
+
+    a {
+        padding: 14px 20px;
+        text-decoration: none;
+        text-align: center;
+    }
+
+    .identity-link {
+        background-color: colors.$primaryContrast;
+        color: #111;
+    }
+
+    .external-link {
+        color: colors.$secondaryContrast;
+        background-color: unset;
+    }
+
+    .external-link:hover {
+        background-color: #555;
+        color: colors.$secondaryContrast;
+    }
+}

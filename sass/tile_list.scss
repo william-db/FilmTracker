@@ -1,0 +1,102 @@
+@use 'base';
+@use 'base/colors';
+
+$numTilesInRow: 6;
+
+@mixin film-text-format($size, $weight, $color) {
+    text-align: center;
+    color: $color;
+    font-weight: $weight;
+    font-size: $size;
+}
+
+#film-list {
+    flex-flow: row wrap;
+
+    .film-wrapper {
+        width: calc((100% / $numTilesInRow) - 10px);
+        align-items: center;
+        margin: 5px;
+        position: relative;
+
+        .film-poster-wrapper {
+            width: 100%;
+            border: 2px solid #111;
+            border-radius: 5px;
+
+            img {
+                transition: .5s ease;
+                width: inherit;
+                border-radius: 5px;
+            }
+        }
+
+        .film-details {
+            align-items: center;
+            transition: .5s ease;
+            width: 90%;
+            padding: 0 5%;
+            height: 100%;
+            position: absolute;
+            flex-flow: column;
+            justify-content: space-evenly;
+            opacity: 0;
+
+            .film-info {
+                flex-flow: column;
+                align-items: center;
+                font-size: 1.05vw;
+
+                .film-title {
+                    margin-top: 10px;
+                    @include film-text-format(125%, bold, colors.$secondaryContrast);
+                }
+
+                .film-year {
+                    @include film-text-format(125%, bold, colors.$primaryContrast);
+                }
+
+                .film-dir {
+                    @include film-text-format(100%, inherit, colors.$primaryContrast);
+                }
+
+                .film-desc {
+                    display: none;
+                }
+            }
+
+            .film-personal {
+                background-color: #666;
+                padding: 5px 0;
+                width: 90%;
+                border-radius: 5px;
+
+                .film-stars {
+                    justify-content: center;
+                    aspect-ratio: 1 / .17;
+                    margin: 1px;
+                    border-radius: 5px;
+
+                    img {
+                        width: 17%;
+                        padding: 0% 1%;
+                    }
+
+                    .film-star-filled {
+                        filter: invert(1);
+                    }
+                }
+            }
+        }
+    }
+
+    .film-wrapper:hover {
+        .film-poster-wrapper img {
+            opacity: .3;
+        }
+
+        .film-details {
+            opacity: 1;
+        }
+    }
+}

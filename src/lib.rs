@@ -1,19 +1,7 @@
 use wasm_bindgen::prelude::*;
 use web_sys::Element;
-
-struct Film {
-    title: String,
-    year: i32,
-    director: String,
-    description: String,
-    rating: i32,
-}
-
-impl Film {
-    fn to_string(&self) -> String {
-        return format!("{} ({}) {} {}", self.title, self.year, self.director, self.description);
-    }
-}
+mod films;
+use crate::films::films::{data_to_films, get_film_data, Film};
 
 #[wasm_bindgen]
 extern "C" {
@@ -57,7 +45,7 @@ fn create_tile_film(film: Film) -> Result<(), JsValue> {
         stars
             .last()
             .expect("hmm?")
-            .set_attribute("src", "../imgs\\star.png")?;
+            .set_attribute("src", "/imgs\\star.png")?;
         if i <= film.rating {
             stars
             .last()
@@ -79,7 +67,7 @@ fn create_tile_film(film: Film) -> Result<(), JsValue> {
     let poster_img = document.create_element("img")?;
     poster_img.set_attribute(
         "src",
-        format!("../imgs\\{}.jpg", film.title.replace(" ", "_")).as_str(),
+        format!("/imgs\\{}.jpg", film.title.replace(" ", "_")).as_str(),
     )?;
     let poster = create_div(&document, "film-poster-wrapper", Some(vec![poster_img]))?;
 
@@ -88,34 +76,6 @@ fn create_tile_film(film: Film) -> Result<(), JsValue> {
     list.append_child(&wrapper)?;
 
     Ok(())
-}
-
-#[wasm_bindgen]
-pub fn get_film_data() -> Vec<String> {
-    return std::include_str!(".././film-data.txt") // Get file as string
-        .to_string() // Change to correct type
-        .split("\n") // Split file along newlines
-        .map(|v| v.to_string()) // Change to correct type
-        .collect(); // Collect into Vec<String>
-}
-
-fn data_to_films(data: Vec<String>) -> Vec<Film> {
-    let mut out: Vec<Film> = Vec::new();
-    for film_str in data {
-        let film_vec: Vec<&str> = film_str.split(";").collect();
-        if film_vec.len() < 4 {
-            panic!("Film lacks enough data");
-        }
-        let film_obj:Film = Film {
-            title: film_vec[0].trim().to_string(),
-            year: film_vec[1].trim().parse().unwrap(),
-            director: film_vec[2].trim().to_string(),
-            description: film_vec[3].trim().to_string(),
-            rating: 3,
-        };
-        out.push(film_obj);
-    }
-    return out;
 }
 
 fn create_div(

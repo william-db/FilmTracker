@@ -1,0 +1,35 @@
+@use 'navbar';
+@use 'scrollbar';
+@use 'colors';
+
+body {
+    background-color: colors.$backgroundColor;
+    margin: 0;
+    overflow-y: scroll;
+}
+
+header {
+    padding: 5px;
+    background-color: #333;
+    display: flex;
+    justify-content: center;
+
+    h1 {
+        color: colors.$secondaryContrast;
+    }
+}
+
+div {
+    user-select: none;
+    display: flex;
+}
+
+#content {
+    justify-content: center;
+}
+
+.center-content {
+    width: 75%;
+    flex-direction: column;
+    align-items: center;
+}
