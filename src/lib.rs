@@ -46,7 +46,9 @@ fn create_tile_film(film: Film) -> Result<(), JsValue> {
     year_box.set_inner_html(format!("({})", film.year).as_str());
     let director_box = create_div(&document, "film-dir", None)?;
     director_box.set_inner_html(format!("dir. {}", film.director).as_str());
-    let info_box = create_div(&document, "film-info", Some(vec![title_box, year_box, director_box]))?;
+    let desc_box = create_div(&document, "film-desc", None)?;
+    desc_box.set_inner_html(film.description.as_str());
+    let info_box = create_div(&document, "film-info", Some(vec![title_box, year_box, director_box, desc_box]))?;
 
     // Create all the stars
     let mut stars: Vec<Element> = Vec::new();
@@ -64,12 +66,13 @@ fn create_tile_film(film: Film) -> Result<(), JsValue> {
         }
     }
     let star_wrapper = create_div(&document, "film-stars", Some(stars))?;
+    let personal = create_div(&document, "film-personal", Some(vec![star_wrapper]))?;
 
     // Wrap all the details
     let details = create_div(
         &document,
         "film-details",
-        Some(vec![info_box, star_wrapper]),
+        Some(vec![info_box, personal]),
     )?;
 
     // Create the poster
@@ -108,7 +111,7 @@ fn data_to_films(data: Vec<String>) -> Vec<Film> {
             year: film_vec[1].trim().parse().unwrap(),
             director: film_vec[2].trim().to_string(),
             description: film_vec[3].trim().to_string(),
-            rating: 0,
+            rating: 3,
         };
         out.push(film_obj);
     }

@@ -1,7 +1,17 @@
 body {
     background-color: rgb(69, 69, 69);
+    margin: 0;
+}
+
+header {
+    padding: 5px;
+    background-color: #333;
     display: flex;
     justify-content: center;
+}
+
+header h1 {
+    color: whitesmoke;
 }
 
 div {
@@ -9,25 +19,74 @@ div {
     display: flex;
 }
 
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #666;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ddd;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #bbb;
+}
+
+/* Top navigation bar */
+#navbar {
+  display: flex;
+  background-color: #111;
+}
+
+#navbar a {
+  padding: 14px 20px;
+  text-decoration: none;
+  text-align: center;
+  
+}
+
+#navbar .identity-link {
+    background-color: #ddd;
+  color: black;
+}
+
+/* Navigation bar links */
+#navbar .external-link {
+  color: white;
+  background-color: unset;
+}
+
+/* Change color on hover */
+#navbar .external-link:hover, .identity-link {
+  background-color: #333;
+  color: white;
+}
+
+#content {
+    justify-content: center;
+}
+
 #film-list {
-    width: 100%;
+    width: 75%;
     font-size: calc(1.05vw * 1);
     flex-direction: row;
     flex-wrap: wrap;
 }
 
 .film-wrapper {
-    width: calc((100% / 8) - 10px);
+    width: calc((100% / 6) - 10px);
     align-items: center;
     margin: 5px;
-    max-height: 250px;
     position: relative;
     font-size: 1em;
 }
 
 .film-poster-wrapper img {
     transition: .5s ease;
-    width:inherit;
+    width: inherit;
     border-radius: 5px;
 }
 
@@ -38,10 +97,7 @@ div {
     border-style: solid;
 }
 
-.film-wrapper div{
-}
-
-.film-wrapper > div{
+.film-wrapper > div {
     border-radius: 5px;
 }
 
@@ -93,6 +149,10 @@ div {
     text-align: center;
     color: lightgrey;
     font-size: 100%;
+}
+
+.film-desc {
+    display: none;
 }
 
 .film-stars {

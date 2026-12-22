@@ -1,17 +1,78 @@
 body {
     background-color: rgb(69, 69, 69);
+    margin: 0;
+}
+
+header {
+    padding: 5px;
+    background-color: rgb(50, 50, 50);
     display: flex;
     justify-content: center;
 }
 
+header h1 {
+    color: whitesmoke;
+}
+
 div {
-    display: flex;
     user-select: none;
+    display: flex;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #666;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #ddd;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #bbb;
+}
+
+#navbar {
+    display: flex;
+    background-color: #111;
+}
+
+#navbar a {
+    padding: 14px 20px;
+    text-decoration: none;
+    text-align: center;
+
+}
+
+#navbar .identity-link {
+    background-color: #ddd;
+    color: black;
+}
+
+/* Navigation bar links */
+#navbar .external-link {
+    color: white;
+    background-color: unset;
+}
+
+/* Change color on hover */
+#navbar .external-link:hover,
+.identity-link {
+    background-color: #333;
+    color: white;
+}
+
+#content {
+    justify-content: center;
 }
 
 #film-list {
     width: 1000px;
     flex-direction: column;
+    margin-top: 20px;
 }
 
 .film-box {
@@ -22,10 +83,13 @@ div {
 }
 
 .film-wrapper {
-    width: 100%;
+    width: calc(100% - 20px);
     align-items: center;
-    margin: 10px;
+    padding: 10px;
     max-height: 250px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    background-color: dimgray;
 }
 
 .film-poster-wrapper img {
@@ -36,19 +100,21 @@ div {
     border-style: solid;
 }
 
-.film-wrapper div{
-}
-
-.film-wrapper > div{
+.film-wrapper > div {
     height: 80%;
     margin: 15px;
     align-items: center;
 }
 
-.film-details {
+.film-info {
     flex-flow: row wrap;
-    justify-content:flex-start;
+    justify-content: flex-start;
+    align-content: center;
     width: stretch;
+}
+
+.film-info div {
+    margin: 2px;
 }
 
 .film-title {
@@ -67,6 +133,9 @@ div {
 
 .film-dir {
     color: lightgrey;
+    text-align: center;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .film-desc {
@@ -80,6 +149,9 @@ div {
     aspect-ratio: 1 / 1;
     background-color: gray;
     border-radius: 5px;
+    height: 90%;
+    margin: 15px;
+    align-items: center;
 }
 
 .film-stars {
@@ -91,4 +163,8 @@ div {
     width: 15%;
     padding-left: 1%;
     padding-right: 1%;
+}
+
+.film-star-filled {
+    filter: invert(1);
 }
