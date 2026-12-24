@@ -2,7 +2,7 @@
 
 #navbar {
     display: flex;
-    background-color: #111;
+    background-color: colors.$primaryDark;
 
     a {
         padding: 14px 20px;
@@ -11,17 +11,17 @@
     }
 
     .identity-link {
-        background-color: colors.$primaryContrast;
-        color: #111;
+        background-color: colors.$primaryLight;
+        color: colors.$primaryDark;
     }
 
     .external-link {
-        color: colors.$secondaryContrast;
+        color: colors.$secondaryLight;
         background-color: unset;
     }
 
     .external-link:hover {
         background-color: #555;
-        color: colors.$secondaryContrast;
+        color: colors.$secondaryLight;
     }
 }

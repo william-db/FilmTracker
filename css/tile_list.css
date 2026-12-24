@@ -1,3 +1,15 @@
+* {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
 #navbar {
   display: flex;
   background-color: #111;
@@ -36,8 +48,12 @@
   background: #bbb;
 }
 
+* {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
 body {
-  background-color: #444;
+  background-color: #333;
   margin: 0;
   overflow-y: scroll;
 }
@@ -52,7 +68,9 @@ header h1 {
   color: #eee;
 }
 
-div {
+div,
+section,
+nav {
   -webkit-user-select: none;
      -moz-user-select: none;
           user-select: none;
@@ -69,26 +87,78 @@ div {
   align-items: center;
 }
 
-#film-list {
+.list-header {
+  height: 50px;
+  width: 100%;
+  background-color: #444;
+}
+
+.list-settings {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  background-color: #111;
+  width: 100%;
+  justify-content: flex-end;
+  display: flex;
+}
+.list-settings .list-format {
+  position: relative;
+  width: -moz-fit-content;
+  width: fit-content;
+}
+.list-settings .list-format .list-format-dropdown {
+  color: #eee;
+  padding: 5px 10px;
+  width: calc(100% - 20px);
+  font-size: small;
+}
+.list-settings .list-format .dropdown-content {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  flex-direction: column;
+  width: 100%;
+  align-items: center;
+}
+.list-settings .list-format .dropdown-content button {
+  width: 100%;
+  background-color: rgba(187, 187, 187, 0.95);
+  color: #111;
+  padding: 3px 0;
+}
+.list-settings .list-format .dropdown-content button:hover {
+  background-color: rgba(68, 68, 68, 0.95);
+  color: #bbb;
+}
+.list-settings .list-format:hover .dropdown-content {
+  display: flex;
+}
+
+.film-list {
+  background-color: #444;
+}
+
+.film-list {
   flex-flow: row wrap;
 }
-#film-list .film-wrapper {
+.film-list .film-wrapper {
   width: calc(16.6666666667% - 10px);
   align-items: center;
   margin: 5px;
   position: relative;
 }
-#film-list .film-wrapper .film-poster-wrapper {
+.film-list .film-wrapper .film-poster-wrapper {
   width: 100%;
   border: 2px solid #111;
   border-radius: 5px;
 }
-#film-list .film-wrapper .film-poster-wrapper img {
+.film-list .film-wrapper .film-poster-wrapper img {
   transition: 0.5s ease;
   width: inherit;
   border-radius: 5px;
 }
-#film-list .film-wrapper .film-details {
+.film-list .film-wrapper .film-details {
   align-items: center;
   transition: 0.5s ease;
   width: 90%;
@@ -96,58 +166,60 @@ div {
   height: 100%;
   position: absolute;
   flex-flow: column;
-  justify-content: space-evenly;
+  justify-content: space-between;
   opacity: 0;
 }
-#film-list .film-wrapper .film-details .film-info {
+.film-list .film-wrapper .film-details .film-info {
   flex-flow: column;
   align-items: center;
   font-size: 1.05vw;
+  margin-top: 20px;
 }
-#film-list .film-wrapper .film-details .film-info .film-title {
+.film-list .film-wrapper .film-details .film-info .film-title {
   margin-top: 10px;
   text-align: center;
   color: #eee;
   font-weight: bold;
   font-size: 125%;
 }
-#film-list .film-wrapper .film-details .film-info .film-year {
+.film-list .film-wrapper .film-details .film-info .film-year {
   text-align: center;
   color: #ddd;
   font-weight: bold;
   font-size: 125%;
 }
-#film-list .film-wrapper .film-details .film-info .film-dir {
+.film-list .film-wrapper .film-details .film-info .film-dir {
   text-align: center;
   color: #ddd;
   font-weight: inherit;
   font-size: 100%;
 }
-#film-list .film-wrapper .film-details .film-info .film-desc {
+.film-list .film-wrapper .film-details .film-info .film-desc {
   display: none;
 }
-#film-list .film-wrapper .film-details .film-personal {
+.film-list .film-wrapper .film-details .film-personal {
+  margin-bottom: 20px;
   background-color: #666;
   padding: 5px 0;
   width: 90%;
   border-radius: 5px;
 }
-#film-list .film-wrapper .film-details .film-personal .film-stars {
+.film-list .film-wrapper .film-details .film-personal .film-stars {
   justify-content: center;
   aspect-ratio: 1/0.17;
   margin: 1px;
   border-radius: 5px;
 }
-#film-list .film-wrapper .film-details .film-personal .film-stars img {
+.film-list .film-wrapper .film-details .film-personal .film-stars img {
   width: 17%;
   padding: 0% 1%;
 }
-#film-list .film-wrapper .film-details .film-personal .film-stars .film-star-filled {
+.film-list .film-wrapper .film-details .film-personal .film-stars .film-star-filled {
   filter: invert(1);
 }
-#film-list .film-wrapper:hover .film-poster-wrapper img {
+.film-list .film-wrapper:hover .film-poster-wrapper img {
   opacity: 0.3;
 }
-#film-list .film-wrapper:hover .film-details {
+.film-list .film-wrapper:hover .film-details {
   opacity: 1;
 }/*# sourceMappingURL=tile_list.css.map */

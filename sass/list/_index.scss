@@ -1,0 +1,63 @@
+@use '../base';
+@use 'sass:color';
+
+.list-header {
+    height: 50px;
+    width: 100%;
+    background-color: base.$primaryMid;
+}
+
+.list-settings {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: base.$primaryDark;
+    width: 100%;
+    justify-content: flex-end;
+    display: flex;
+
+    .list-format {
+        position: relative;
+        width: fit-content;
+
+        .list-format-dropdown {
+            color: base.$secondaryLight;
+            padding: 5px 10px;
+            width: calc(100% - 20px);
+            font-size: small;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            z-index: 1;
+            flex-direction: column;
+            width: 100%;
+            align-items: center;
+
+            button {
+                width: 100%;
+                background-color: color.change(base.$tertiaryLight, $alpha: .95);
+                color: base.$primaryDark;
+                padding: 3px 0;
+            }
+
+            button:hover {
+
+                background-color: color.change(base.$primaryMid, $alpha: .95);
+                color: base.$tertiaryLight;
+            }
+        }
+
+
+    }
+
+    .list-format:hover .dropdown-content {
+        display: flex;
+    }
+}
+
+
+.film-list {
+    background-color: base.$primaryMid;
+}

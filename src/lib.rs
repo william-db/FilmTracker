@@ -1,7 +1,8 @@
+use js_sys::Function;
 use wasm_bindgen::prelude::*;
 use web_sys::Element;
 mod films;
-use crate::films::films::{data_to_films, get_film_data, Film};
+use crate::films::{Film, data_to_films, get_film_data};
 
 #[wasm_bindgen]
 extern "C" {
@@ -10,21 +11,22 @@ extern "C" {
 }
 
 #[wasm_bindgen]
-pub fn load_tile_films() -> Result<(), JsValue> {
+pub fn load_film_list() -> Result<(), JsValue> {
     let films = data_to_films(get_film_data());
     for film in films {
-        create_tile_film(film)?;
+        create_film(film)?;
     }
     Ok(())
 }
 
-fn create_tile_film(film: Film) -> Result<(), JsValue> {
+fn create_film(film: Film) -> Result<(), JsValue> {
     // Use `web_sys`'s global `window` function to get a handle on the global
     // window object.
     let window = web_sys::window().expect("no global `window` exists");
     let document = window.document().expect("should have a document on window");
     let list = document
-        .get_element_by_id("film-list")
+        .get_elements_by_class_name("film-list")
+        .item(0)
         .expect("body should have list");
 
     // Add elemnts for the film information
@@ -36,7 +38,11 @@ fn create_tile_film(film: Film) -> Result<(), JsValue> {
     director_box.set_inner_html(format!("dir. {}", film.director).as_str());
     let desc_box = create_div(&document, "film-desc", None)?;
     desc_box.set_inner_html(film.description.as_str());
-    let info_box = create_div(&document, "film-info", Some(vec![title_box, year_box, director_box, desc_box]))?;
+    let info_box = create_div(
+        &document,
+        "film-info",
+        Some(vec![title_box, year_box, director_box, desc_box]),
+    )?;
 
     // Create all the stars
     let mut stars: Vec<Element> = Vec::new();
@@ -46,22 +52,27 @@ fn create_tile_film(film: Film) -> Result<(), JsValue> {
             .last()
             .expect("hmm?")
             .set_attribute("src", "/imgs\\star.png")?;
+        stars.last().expect("hmm?").set_class_name("film-star");
+        // stars
+        //     .last()
+        //     .expect("hmm?")
+        //     .add_event_listener_with_callback(
+        //         "click",
+        //         &Function::new_no_args("load_film_list()"),
+        //     )?;
         if i <= film.rating {
             stars
-            .last()
-            .expect("hmm?")
-            .set_class_name("film-star-filled");
+                .last()
+                .expect("hmm?")
+                .class_list()
+                .add_1("film-star-filled")?;
         }
     }
     let star_wrapper = create_div(&document, "film-stars", Some(stars))?;
     let personal = create_div(&document, "film-personal", Some(vec![star_wrapper]))?;
 
     // Wrap all the details
-    let details = create_div(
-        &document,
-        "film-details",
-        Some(vec![info_box, personal]),
-    )?;
+    let details = create_div(&document, "film-details", Some(vec![info_box, personal]))?;
 
     // Create the poster
     let poster_img = document.create_element("img")?;
@@ -95,3 +106,5 @@ fn create_div(
     }
     return Ok(new_div);
 }
+
+fn change_rating() {}

@@ -1,0 +1,38 @@
+{
+    "customFileOrder.rules": {
+        ".": {
+            "order": [
+                ".vscode",
+                "html",
+                "ts",
+                "src",
+                "sass",
+                "imgs",
+                "js",
+                "pkg",
+                "target",
+                "css",
+                ".gitignore",
+                "Cargo.lock",
+                "Cargo.toml",
+                "film-data.txt",
+                "tsconfig.json"
+            ]
+        },
+        "html": {
+            "order": [
+                "index.html",
+                "lists"
+            ]
+        },
+        "sass": {
+            "order": [
+                "index.scss",
+                "large_list.scss",
+                "tile_list.scss",
+                "base"
+            ]
+        }
+    },
+    "explorer.sortOrder": "filesFirst"
+}

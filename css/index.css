@@ -1,3 +1,15 @@
+* {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
 #navbar {
   display: flex;
   background-color: #111;
@@ -36,8 +48,12 @@
   background: #bbb;
 }
 
+* {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
 body {
-  background-color: #444;
+  background-color: #333;
   margin: 0;
   overflow-y: scroll;
 }
@@ -52,7 +68,9 @@ header h1 {
   color: #eee;
 }
 
-div {
+div,
+section,
+nav {
   -webkit-user-select: none;
      -moz-user-select: none;
           user-select: none;

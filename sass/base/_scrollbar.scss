@@ -9,9 +9,9 @@
 }
 
 ::-webkit-scrollbar-thumb {
-    background: colors.$primaryContrast;
+    background: colors.$primaryLight;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: colors.$tertiaryContrast;
+    background: colors.$tertiaryLight;
 }

@@ -1,5 +1,6 @@
 @use 'base';
 @use 'base/colors';
+@use 'list';
 
 $numTilesInRow: 6;
 
@@ -10,9 +11,7 @@ $numTilesInRow: 6;
     font-size: $size;
 }
 
-.list-settings {}
-
-#film-list {
+.film-list {
     flex-flow: row wrap;
 
     .film-wrapper {
@@ -23,7 +22,7 @@ $numTilesInRow: 6;
 
         .film-poster-wrapper {
             width: 100%;
-            border: 2px solid #111;
+            border: 2px solid colors.$primaryDark;
             border-radius: 5px;
 
             img {
@@ -41,25 +40,26 @@ $numTilesInRow: 6;
             height: 100%;
             position: absolute;
             flex-flow: column;
-            justify-content: space-evenly;
+            justify-content: space-between;
             opacity: 0;
 
             .film-info {
                 flex-flow: column;
                 align-items: center;
                 font-size: 1.05vw;
+                margin-top: 20px;
 
                 .film-title {
                     margin-top: 10px;
-                    @include film-text-format(125%, bold, colors.$secondaryContrast);
+                    @include film-text-format(125%, bold, colors.$secondaryLight);
                 }
 
                 .film-year {
-                    @include film-text-format(125%, bold, colors.$primaryContrast);
+                    @include film-text-format(125%, bold, colors.$primaryLight);
                 }
 
                 .film-dir {
-                    @include film-text-format(100%, inherit, colors.$primaryContrast);
+                    @include film-text-format(100%, inherit, colors.$primaryLight);
                 }
 
                 .film-desc {
@@ -68,6 +68,7 @@ $numTilesInRow: 6;
             }
 
             .film-personal {
+                margin-bottom: 20px;
                 background-color: #666;
                 padding: 5px 0;
                 width: 90%;

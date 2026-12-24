@@ -1,6 +1,12 @@
+@use 'reset';
 @use 'navbar';
 @use 'scrollbar';
 @use 'colors';
+@forward 'colors';
+
+* {
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
 
 body {
     background-color: colors.$backgroundColor;
@@ -10,16 +16,18 @@ body {
 
 header {
     padding: 5px;
-    background-color: #333;
+    background-color: colors.$backgroundColor;
     display: flex;
     justify-content: center;
 
     h1 {
-        color: colors.$secondaryContrast;
+        color: colors.$secondaryLight;
     }
 }
 
-div {
+div,
+section,
+nav {
     user-select: none;
     display: flex;
 }
