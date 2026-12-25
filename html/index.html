@@ -18,7 +18,81 @@
     </nav>
 
     <div id="content">
+        <div class="task-container">
+            <div class="task">Buy groceries</div>
+            <div class="task">Finish blog</div>
+            <div class="task">Call mom</div>
+            <div class="task">Other</div>
+        </div>
+
+        <div class="controls">
+            <button onclick="moveToTop()">Move Selected to Top</button>
+            <button onclick="moveUp()">Move Selected Up</button>
+            <button onclick="sortTasks()">Sort A-Z</button>
+        </div>
     </div>
+    <style>
+        .task-container {
+            margin: 20px 0;
+            padding: 10px;
+            border: 1px solid #333;
+        }
+
+        .task {
+            padding: 8px;
+            margin: 5px 0;
+            background: #f0f0f0;
+            cursor: pointer;
+        }
+
+        .task.selected {
+            background: #b3d9ff;
+        }
+
+        /* Highlight selected task */
+        .controls button {
+            margin: 0 5px;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+    </style>
+    <script>
+        let selectedTask = null;
+
+        // Select a task on click
+        document.querySelectorAll('.task').forEach(task => {
+            task.addEventListener('click', () => {
+                // Deselect previous, select current
+                if (selectedTask) selectedTask.classList.remove('selected');
+                selectedTask = task;
+                selectedTask.classList.add('selected');
+            });
+        });
+
+        // Move selected task to the top
+        function moveToTop() {
+            if (!selectedTask) return;
+            const container = document.querySelector('.task-container');
+            container.insertBefore(selectedTask, container.firstChild);
+        }
+
+        // Move selected task up by one position
+        function moveUp() {
+            if (!selectedTask) return;
+            const container = document.querySelector('.task-container');
+            const prevSibling = selectedTask.previousElementSibling;
+            if (prevSibling) container.insertBefore(selectedTask, prevSibling);
+        }
+
+        // Sort tasks alphabetically
+        function sortTasks() {
+            const container = document.querySelector('.task-container');
+            const tasks = Array.from(container.children);
+            tasks.sort((a, b) => a.textContent.localeCompare(b.textContent));
+            tasks.forEach(task => container.appendChild(task));
+        }
+
+    </script>
 </body>
 
 </html>

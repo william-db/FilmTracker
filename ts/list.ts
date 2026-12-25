@@ -2,47 +2,52 @@ import init from "../pkg/film_tracker.js";
 import * as lib from "../pkg/film_tracker.js";
 
 init().then(() => {
-    lib.load_film_list();
+    let films = lib.load_film_list();
+
+    const details_list = document.getElementsByClassName("film-details");
+    for (let i = 0; i < details_list.length; i++) {
+        details_list.item(i)!.addEventListener('transitionend', function (this: Element) {
+            this.removeAttribute("style");
+        });
+    }
 
     const stars = document.getElementsByClassName('film-star');
     for (let i = 0; i < stars.length; i++) {
         const clicked_star = stars[i];
-        clicked_star?.addEventListener('click', () => {
-            const star_wrapper = clicked_star.parentElement?.getElementsByClassName("film-star")!;
-            for (let i = 0; i < star_wrapper.length; i++) {
-                const star = star_wrapper[i];
-                star?.classList.remove("film-star-filled");
-            }
-            for (let i = 0; i < star_wrapper.length; i++) {
-                const star = star_wrapper[i];
-                star?.classList.add("film-star-filled");
-                if (star == clicked_star) {
-                    break;
+        clicked_star?.addEventListener('click', function (this: Element) {
+            const new_rating = +this.getAttribute("data-star-index")!;
+            films = lib.change_rating(films, +this.getAttribute("data-film-id")!, new_rating);
+            const all_stars = clicked_star.parentElement?.getElementsByClassName("film-star")!;
+            for (let i = 0; i < all_stars.length; i++) {
+                if (i <= new_rating) {
+                    all_stars[i]?.classList.add("film-star-filled");
+                } else {
+                    all_stars[i]?.classList.remove("film-star-filled");
                 }
+
             }
         });
     }
+
+    const sort_rating = document.getElementById('sort-rating-button');
+    sort_rating?.addEventListener('click', function () {
+        films = lib.sort(films);
+    })
 });
 
-const tile = document.getElementById('tile-button');
-tile?.addEventListener('click', function () {
+
+
+const format_tile = document.getElementById('format-tile-button');
+format_tile?.addEventListener('click', function () {
     const details_list = document.getElementsByClassName("film-details");
     for (let i = 0; i < details_list.length; i++) {
-        details_list.item(i)?.removeEventListener('transitionend', () => {
-            this.removeAttribute("style");
-        });
         details_list.item(i)?.setAttribute("style", "transition: all 0s ease 0s;");
     }
     document.getElementById("list-css")?.setAttribute("href", "/css/tile_list-min.css");
-    for (let i = 0; i < details_list.length; i++) {
-        details_list.item(i)?.addEventListener('transitionend', () => {
-            this.removeAttribute("style");
-        });
-    }
 });
 
-const large = document.getElementById('large-button');
-large?.addEventListener('click', function () {
+const format_large = document.getElementById('format-large-button');
+format_large?.addEventListener('click', function () {
     document.getElementById("list-css")?.setAttribute("href", "/css/large_list-min.css");
 });
 

@@ -13,14 +13,14 @@
     padding: 0;
     background-color: base.$primaryDark;
     width: 100%;
-    justify-content: flex-end;
+    flex-direction: row-reverse;
     display: flex;
 
-    .list-format {
+    li {
         position: relative;
         width: fit-content;
 
-        .list-format-dropdown {
+        .dropdown-header {
             color: base.$secondaryLight;
             padding: 5px 10px;
             width: calc(100% - 20px);
@@ -52,7 +52,7 @@
 
     }
 
-    .list-format:hover .dropdown-content {
+    .dropdown:hover .dropdown-content {
         display: flex;
     }
 }
