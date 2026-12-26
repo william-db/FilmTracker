@@ -103,7 +103,7 @@
 
         .film-pos-label {
             margin: 0;
-            font-size: 2.5vw;
+            font-size: 1.8vw;
             $size: 4%;
             position: absolute;
             height: fit-content;
@@ -113,6 +113,7 @@
             background-color: base.$primaryMid;
             border-radius: 100%;
             justify-content: center;
+            text-align: center;
             // border: 2px solid base.$primaryDark;
             align-self: center;
             left: calc(math.div(-$size, 2) - 4px);

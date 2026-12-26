@@ -100,7 +100,7 @@ $numTilesInRow: 6;
         }
 
         .film-pos-label {
-            font-size: 1.05vw;
+            font-size: .9vw;
             $size: 12%;
             position: absolute;
             height: fit-content;
@@ -110,6 +110,8 @@ $numTilesInRow: 6;
             background-color: base.$primaryMid;
             border-radius: 100%;
             justify-content: center;
+            text-align: center;
+            flex-direction: column;
             border: 2px solid base.$primaryDark;
             align-self: flex-end;
             left: calc(50% - $size / 2 - 2px);

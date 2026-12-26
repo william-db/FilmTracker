@@ -23,6 +23,14 @@ header {
     h1 {
         color: colors.$secondaryLight;
     }
+
+    a {
+        display: block;
+        color: colors.$secondaryLight;
+        font-size: 2em;
+        font-weight: bold;
+        text-decoration: none;
+    }
 }
 
 div,

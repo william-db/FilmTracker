@@ -67,6 +67,13 @@ header {
 header h1 {
   color: #eee;
 }
+header a {
+  display: block;
+  color: #eee;
+  font-size: 2em;
+  font-weight: bold;
+  text-decoration: none;
+}
 
 div,
 section,
@@ -224,7 +231,7 @@ nav {
   filter: invert(1);
 }
 .film-list .film-wrapper .film-pos-label {
-  font-size: 1.05vw;
+  font-size: 0.9vw;
   position: absolute;
   height: -moz-fit-content;
   height: fit-content;
@@ -234,6 +241,8 @@ nav {
   background-color: #444;
   border-radius: 100%;
   justify-content: center;
+  text-align: center;
+  flex-direction: column;
   border: 2px solid #111;
   align-self: flex-end;
   left: calc(44% - 2px);

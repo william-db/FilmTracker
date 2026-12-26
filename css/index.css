@@ -67,6 +67,13 @@ header {
 header h1 {
   color: #eee;
 }
+header a {
+  display: block;
+  color: #eee;
+  font-size: 2em;
+  font-weight: bold;
+  text-decoration: none;
+}
 
 div,
 section,
