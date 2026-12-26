@@ -25,9 +25,21 @@ init().then(() => {
             }
         });
     }
+    const default_order = "order";
+    const sort_order = document.getElementById('sort-order-button');
+    sort_order?.addEventListener('click', function () {
+        films = lib.sort(films, default_order);
+        films = lib.sort(films, "order");
+    });
+    const sort_title = document.getElementById('sort-title-button');
+    sort_title?.addEventListener('click', function () {
+        films = lib.sort(films, default_order);
+        films = lib.sort(films, "title");
+    });
     const sort_rating = document.getElementById('sort-rating-button');
     sort_rating?.addEventListener('click', function () {
-        films = lib.sort(films);
+        films = lib.sort(films, default_order);
+        films = lib.sort(films, "rating");
     });
 });
 const format_tile = document.getElementById('format-tile-button');

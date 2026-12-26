@@ -1,6 +1,12 @@
 @use 'base';
-@use 'base/colors';
 @use 'list';
+@use 'sass:color';
+@use 'sass:math';
+
+#format-large-button {
+    background-color: color.change(base.$primaryLight, $alpha: .95);
+    color: base.$primaryDark;
+}
 
 .film-list {
     width: 100%;
@@ -14,6 +20,7 @@
         border-radius: 10px;
         margin: 5px;
         background-color: #555;
+        position: relative;
 
         >div {
             height: 80%;
@@ -22,7 +29,7 @@
         }
 
         .film-poster-wrapper {
-            border: 2px solid colors.$primaryDark;
+            border: 2px solid base.$primaryDark;
             border-radius: 5px;
 
             img {
@@ -43,20 +50,20 @@
 
             .film-title {
                 padding-right: 10px;
-                color: colors.$secondaryLight;
+                color: base.$secondaryLight;
                 font-weight: bold;
                 font-size: xx-large;
             }
 
             .film-year {
                 padding-right: 10px;
-                color: colors.$primaryLight;
+                color: base.$primaryLight;
                 font-weight: bold;
                 font-size: xx-large;
             }
 
             .film-dir {
-                color: colors.$primaryLight;
+                color: base.$primaryLight;
                 text-align: center;
                 flex-direction: column;
                 justify-content: center;
@@ -66,7 +73,7 @@
                 width: 100%;
                 height: 60%;
                 text-wrap: wrap;
-                color: colors.$primaryLight;
+                color: base.$primaryLight;
             }
         }
 
@@ -92,6 +99,23 @@
                     filter: invert(1);
                 }
             }
+        }
+
+        .film-pos-label {
+            margin: 0;
+            font-size: 2.5vw;
+            $size: 4%;
+            position: absolute;
+            height: fit-content;
+            width: $size;
+            aspect-ratio: 1 / 1;
+            color: base.$primaryLight;
+            background-color: base.$primaryMid;
+            border-radius: 100%;
+            justify-content: center;
+            // border: 2px solid base.$primaryDark;
+            align-self: center;
+            left: calc(math.div(-$size, 2) - 4px);
         }
     }
 }

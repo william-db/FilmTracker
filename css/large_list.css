@@ -139,6 +139,11 @@ nav {
   background-color: #444;
 }
 
+#format-large-button {
+  background-color: rgba(221, 221, 221, 0.95);
+  color: #111;
+}
+
 .film-list {
   width: 100%;
   flex-direction: column;
@@ -151,6 +156,7 @@ nav {
   border-radius: 10px;
   margin: 5px;
   background-color: #555;
+  position: relative;
 }
 .film-list .film-wrapper > div {
   height: 80%;
@@ -219,4 +225,19 @@ nav {
 }
 .film-list .film-wrapper .film-personal .film-stars .film-star-filled {
   filter: invert(1);
+}
+.film-list .film-wrapper .film-pos-label {
+  margin: 0;
+  font-size: 2.5vw;
+  position: absolute;
+  height: -moz-fit-content;
+  height: fit-content;
+  width: 4%;
+  aspect-ratio: 1/1;
+  color: #ddd;
+  background-color: #444;
+  border-radius: 100%;
+  justify-content: center;
+  align-self: center;
+  left: calc(-2% - 4px);
 }/*# sourceMappingURL=large_list.css.map */
