@@ -80,21 +80,25 @@ $numTilesInRow: 6;
                 width: 90%;
                 border-radius: 5px;
                 border: 2px solid base.$primaryDark;
+                flex-direction: column;
+                justify-content: center;
 
                 .film-stars {
-                    justify-content: center;
                     aspect-ratio: 1 / .17;
                     margin: 1px;
-                    border-radius: 5px;
+                }
 
-                    img {
-                        width: 17%;
-                        padding: 0% 1%;
-                    }
+                img {
+                    width: 17%;
+                    padding: 0% 1%;
+                }
 
-                    .film-star-filled {
-                        filter: invert(1);
-                    }
+                div {
+                    justify-content: center;
+                }
+
+                .icon-filled {
+                    filter: invert(1);
                 }
             }
         }

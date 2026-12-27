@@ -12,34 +12,65 @@ init().then(() => {
     for (let i = 0; i < stars.length; i++) {
         const clicked_star = stars[i];
         clicked_star?.addEventListener('click', function () {
-            const new_rating = +this.getAttribute("data-star-index");
-            films = lib.change_rating(films, +this.getAttribute("data-film-id"), new_rating);
+            const id = +this.getAttribute("data-film-id");
+            const watched_icon = document.querySelector(`[data-film-id='${id}']`)?.querySelector(".film-watched");
+            films.set_watched(id, true);
+            watched_icon.classList.add("icon-filled");
+            const new_rating = +this.getAttribute("data-star-index") + 1;
+            films.set_rating(id, new_rating);
             const all_stars = clicked_star.parentElement?.getElementsByClassName("film-star");
             for (let i = 0; i < all_stars.length; i++) {
-                if (i <= new_rating) {
-                    all_stars[i]?.classList.add("film-star-filled");
+                if (i < new_rating) {
+                    all_stars[i]?.classList.add("icon-filled");
                 }
                 else {
-                    all_stars[i]?.classList.remove("film-star-filled");
+                    all_stars[i]?.classList.remove("icon-filled");
                 }
+            }
+        });
+    }
+    const favorites = document.getElementsByClassName('film-favorite');
+    for (let i = 0; i < favorites.length; i++) {
+        const clicked_icon = favorites[i];
+        clicked_icon?.addEventListener('click', function () {
+            const favorited = !this.classList.contains("icon-filled");
+            films.set_favorite(+this.getAttribute("data-film-id"), favorited);
+            if (favorited) {
+                clicked_icon.classList.add("icon-filled");
+            }
+            else {
+                clicked_icon.classList.remove("icon-filled");
+            }
+        });
+    }
+    const watcheds = document.getElementsByClassName('film-watched');
+    for (let i = 0; i < favorites.length; i++) {
+        watcheds[i]?.addEventListener('click', function () {
+            const watched = !this.classList.contains("icon-filled");
+            films.set_watched(+this.getAttribute("data-film-id"), watched);
+            if (watched) {
+                this.classList.add("icon-filled");
+            }
+            else {
+                this.classList.remove("icon-filled");
             }
         });
     }
     const default_order = "order";
     const sort_order = document.getElementById('sort-order-button');
     sort_order?.addEventListener('click', function () {
-        films = lib.sort(films, default_order);
-        films = lib.sort(films, "order");
+        films.sort(default_order);
+        films.sort("order");
     });
     const sort_title = document.getElementById('sort-title-button');
     sort_title?.addEventListener('click', function () {
-        films = lib.sort(films, default_order);
-        films = lib.sort(films, "title");
+        films.sort(default_order);
+        films.sort("title");
     });
     const sort_rating = document.getElementById('sort-rating-button');
     sort_rating?.addEventListener('click', function () {
-        films = lib.sort(films, default_order);
-        films = lib.sort(films, "rating");
+        films.sort(default_order);
+        films.sort("rating");
     });
 });
 const format_tile = document.getElementById('format-tile-button');

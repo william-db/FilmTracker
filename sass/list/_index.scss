@@ -32,14 +32,14 @@
             position: absolute;
             z-index: 1;
             flex-direction: column;
-            width: 100%;
+            min-width: 100%;
             align-items: center;
 
             button {
                 width: 100%;
                 background-color: color.change(base.$tertiaryLight, $alpha: .95);
                 color: base.$primaryDark;
-                padding: 3px 0;
+                padding: 3px 10px;
             }
 
             button:hover {
@@ -52,8 +52,14 @@
 
     }
 
-    .dropdown:hover .dropdown-content {
-        display: flex;
+    .dropdown:hover {
+        .dropdown-header {
+            text-decoration: underline;
+        }
+
+        .dropdown-content {
+            display: flex;
+        }
     }
 }
 

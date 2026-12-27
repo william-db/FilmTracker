@@ -84,6 +84,10 @@ nav {
   display: flex;
 }
 
+img {
+  -webkit-user-drag: none;
+}
+
 #content {
   justify-content: center;
 }
@@ -92,4 +96,8 @@ nav {
   width: 75%;
   flex-direction: column;
   align-items: center;
+}
+
+.hidden {
+  display: none;
 }/*# sourceMappingURL=index.css.map */

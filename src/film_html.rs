@@ -10,12 +10,10 @@ pub fn sort_film_elements(film_list: &FilmList) -> Result<(), JsValue> {
         .item(0)
         .expect("body should have list");
     for film in film_list.films.iter().rev() {
-        for i in 0..list.children().length() {
-            let list_elem = list.children().item(i).expect("msg");
-            if list_elem.get_attribute("data-film-id") == Some(film.id.to_string()) {
-                list.append_child(&list_elem)?;
-            }
-        }
+        let list_elem = list
+            .query_selector(format!["[data-film-id='{}']", film.id].as_str())?
+            .expect("msg");
+        list.append_child(&list_elem)?;
     }
     Ok(())
 }
@@ -50,6 +48,18 @@ pub fn create_film(film: &Film) -> Result<(), JsValue> {
     )?;
     info_box.set_attribute("data-film-id", &film.id.to_string().as_str())?;
 
+    // Create statuses
+    let watched = document.create_element("img")?;
+    watched.set_attribute("src", "/imgs\\eye.png")?;
+    watched.set_attribute("data-film-id", &film.id.to_string().as_str())?;
+    watched.set_class_name("film-watched");
+    let favorited = document.create_element("img")?;
+    favorited.set_attribute("src", "/imgs\\heart.png")?;
+    favorited.set_attribute("data-film-id", &film.id.to_string().as_str())?;
+    favorited.set_class_name("film-favorite");
+    let status_wrapper = create_div(&document, "film_statuses", Some(vec![watched, favorited]))?;
+    status_wrapper.set_attribute("data-film-id", &film.id.to_string().as_str())?;
+
     // Create all the stars
     let mut stars: Vec<Element> = Vec::new();
     for i in 1..6 {
@@ -72,12 +82,16 @@ pub fn create_film(film: &Film) -> Result<(), JsValue> {
                 .last()
                 .expect("hmm?")
                 .class_list()
-                .add_1("film-star-filled")?;
+                .add_1("icon-filled")?;
         }
     }
     let star_wrapper = create_div(&document, "film-stars", Some(stars))?;
     star_wrapper.set_attribute("data-film-id", &film.id.to_string().as_str())?;
-    let personal = create_div(&document, "film-personal", Some(vec![star_wrapper]))?;
+    let personal = create_div(
+        &document,
+        "film-personal",
+        Some(vec![status_wrapper, star_wrapper]),
+    )?;
     personal.set_attribute("data-film-id", &film.id.to_string().as_str())?;
 
     // Wrap all the details
@@ -89,7 +103,7 @@ pub fn create_film(film: &Film) -> Result<(), JsValue> {
     poster_img.set_attribute("data-film-id", &film.id.to_string().as_str())?;
     poster_img.set_attribute(
         "src",
-        format!("/imgs\\{}.jpg", film.title.replace(" ", "_")).as_str(),
+        format!("/imgs/posters\\{}.jpg", film.title.replace(" ", "_")).as_str(),
     )?;
     let poster = create_div(&document, "film-poster-wrapper", Some(vec![poster_img]))?;
     poster.set_attribute("data-film-id", &film.id.to_string().as_str())?;
