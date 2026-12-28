@@ -3,6 +3,7 @@ import * as lib from "../pkg/film_tracker.js";
 
 init().then(() => {
     let films = lib.load_film_list();
+    let filtered_watched = false;
 
     const details_list = document.getElementsByClassName("film-details");
     for (let i = 0; i < details_list.length; i++) {
@@ -81,6 +82,18 @@ init().then(() => {
         films.sort(default_order);
         films.sort("rating");
     });
+
+    const filter_watched = document.getElementById('filter-watched-button');
+    filter_watched?.addEventListener('click', function () {
+        const film_wraps = document.getElementsByClassName("film-wrapper");
+        for (let i = 0; i < film_wraps.length; i++) {
+            film_wraps[i]?.classList.remove("hidden");
+            if (!films.films[i]?.watched && !filtered_watched) {
+                film_wraps[i]?.classList.add("hidden");
+            }
+        }
+        filtered_watched = !filtered_watched;
+    });
 });
 
 
@@ -98,3 +111,4 @@ const format_large = document.getElementById('format-large-button');
 format_large?.addEventListener('click', function () {
     document.getElementById("list-css")?.setAttribute("href", "/css/large_list-min.css");
 });
+
