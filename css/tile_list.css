@@ -146,6 +146,9 @@ img {
   background-color: rgba(68, 68, 68, 0.95);
   color: #bbb;
 }
+.list-settings li .dropdown-content .selected {
+  text-decoration: underline;
+}
 .list-settings .dropdown:hover .dropdown-header {
   text-decoration: underline;
 }
@@ -197,6 +200,9 @@ img {
   align-items: center;
   font-size: 1.05vw;
   margin-top: 20px;
+  max-width: 100%;
+  max-height: 50%;
+  overflow: hidden;
 }
 .film-list .film-wrapper .film-details .film-info .film-title {
   margin-top: 10px;
@@ -204,6 +210,7 @@ img {
   color: #eee;
   font-weight: bold;
   font-size: 125%;
+  max-width: 100%;
 }
 .film-list .film-wrapper .film-details .film-info .film-year {
   text-align: center;
@@ -237,6 +244,7 @@ img {
 .film-list .film-wrapper .film-details .film-personal img {
   width: 17%;
   padding: 0% 1%;
+  cursor: pointer;
 }
 .film-list .film-wrapper .film-details .film-personal div {
   justify-content: center;

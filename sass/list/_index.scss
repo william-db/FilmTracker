@@ -47,6 +47,10 @@
                 background-color: color.change(base.$primaryMid, $alpha: .95);
                 color: base.$tertiaryLight;
             }
+
+            .selected {
+                text-decoration: underline;
+            }
         }
 
 

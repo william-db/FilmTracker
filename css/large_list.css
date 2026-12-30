@@ -146,6 +146,9 @@ img {
   background-color: rgba(68, 68, 68, 0.95);
   color: #bbb;
 }
+.list-settings li .dropdown-content .selected {
+  text-decoration: underline;
+}
 .list-settings .dropdown:hover .dropdown-header {
   text-decoration: underline;
 }

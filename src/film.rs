@@ -84,6 +84,7 @@ impl FilmList {
         match attribute {
             "rating" => self.films.sort_by(|a, b| a.rating.cmp(&b.rating)),
             "title" => self.films.sort_by(|a, b| b.title.cmp(&a.title)),
+            "year" => self.films.sort_by(|a, b| b.year.cmp(&a.year)),
             "order" => {
                 let mut ordering_map: HashMap<i32, i32> = HashMap::new();
                 for i in 0..self.order.len() {

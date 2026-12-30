@@ -103,7 +103,11 @@ pub fn create_film(film: &Film) -> Result<(), JsValue> {
     poster_img.set_attribute("data-film-id", &film.id.to_string().as_str())?;
     poster_img.set_attribute(
         "src",
-        format!("/imgs/posters\\{}.jpg", film.title.replace(" ", "_")).as_str(),
+        format!(
+            "/imgs/posters\\{}.jpg",
+            film.title.replace(" ", "_").replace(":", "")
+        )
+        .as_str(),
     )?;
     let poster = create_div(&document, "film-poster-wrapper", Some(vec![poster_img]))?;
     poster.set_attribute("data-film-id", &film.id.to_string().as_str())?;
