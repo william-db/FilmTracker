@@ -8,7 +8,7 @@ init().then(() => {
     let films = lib.load_film_list();
     const details_list = document.getElementsByClassName("film-details");
     for (let i = 0; i < details_list.length; i++) {
-        details_list.item(i).addEventListener('transitionend', function () {
+        details_list[i].addEventListener('transitionend', function () {
             this.removeAttribute("style");
         });
     }
@@ -33,56 +33,57 @@ init().then(() => {
             }
         });
     }
-    const favorites = document.getElementsByClassName('film-favorite');
+    const favorites = document.querySelectorAll('.film-favorite');
     for (let i = 0; i < favorites.length; i++) {
         const clicked_icon = favorites[i];
-        clicked_icon?.addEventListener('click', function () {
-            const favorited = !this.classList.contains("icon-filled");
-            films.set_favorite(+this.getAttribute("data-film-id"), favorited);
+        clicked_icon.onclick = function () {
+            const favorited = !clicked_icon.classList.contains("icon-filled");
+            films.set_favorite(+clicked_icon.getAttribute("data-film-id"), favorited);
             if (favorited) {
                 clicked_icon.classList.add("icon-filled");
             }
             else {
                 clicked_icon.classList.remove("icon-filled");
             }
-        });
+        };
     }
-    const watcheds = document.getElementsByClassName('film-watched');
+    const watcheds = document.querySelectorAll('.film-watched');
     for (let i = 0; i < favorites.length; i++) {
-        watcheds[i]?.addEventListener('click', function () {
-            const watched = !this.classList.contains("icon-filled");
-            films.set_watched(+this.getAttribute("data-film-id"), watched);
+        const clicked_icon = watcheds[i];
+        clicked_icon.onclick = function () {
+            const watched = !clicked_icon.classList.contains("icon-filled");
+            films.set_watched(+clicked_icon.getAttribute("data-film-id"), watched);
             if (watched) {
-                this.classList.add("icon-filled");
+                clicked_icon.classList.add("icon-filled");
             }
             else {
-                this.classList.remove("icon-filled");
+                clicked_icon.classList.remove("icon-filled");
             }
-        });
+        };
     }
     const default_order = "order";
     const sort_order = document.getElementById('sort-order-button');
-    sort_order?.addEventListener('click', function () {
+    sort_order.onclick = function () {
         films.sort(default_order);
         films.sort("order");
-    });
+    };
     const sort_title = document.getElementById('sort-title-button');
-    sort_title?.addEventListener('click', function () {
+    sort_title.onclick = function () {
         films.sort(default_order);
         films.sort("title");
-    });
+    };
     const sort_rating = document.getElementById('sort-rating-button');
-    sort_rating?.addEventListener('click', function () {
+    sort_rating.onclick = function () {
         films.sort(default_order);
         films.sort("rating");
-    });
+    };
     const sort_year = document.getElementById('sort-year-button');
-    sort_year?.addEventListener('click', function () {
+    sort_year.onclick = function () {
         films.sort(default_order);
         films.sort("year");
-    });
+    };
     const filter_watched_button = document.getElementById('filter-watched-button');
-    filter_watched_button?.addEventListener('click', function () {
+    filter_watched_button.onclick = function () {
         filters.watched = !filters.watched;
         if (filters.watched) {
             filter_watched_button.classList.add("selected");
@@ -92,9 +93,9 @@ init().then(() => {
         }
         const film_wraps = document.getElementsByClassName("film-wrapper");
         filter(films, film_wraps);
-    });
+    };
     const filter_favorited_button = document.getElementById('filter-favorited-button');
-    filter_favorited_button?.addEventListener('click', function () {
+    filter_favorited_button.onclick = function () {
         filters.favorited = !filters.favorited;
         if (filters.favorited) {
             filter_favorited_button.classList.add("selected");
@@ -104,24 +105,19 @@ init().then(() => {
         }
         const film_wraps = document.getElementsByClassName("film-wrapper");
         filter(films, film_wraps);
-    });
-    const film_titles = document.getElementsByClassName("film-title");
-    for (let index = 0; index < film_titles.length; index++) {
-        const title = film_titles[index];
-        let x = 125;
-        while (isOverflown(title)) {
-            title.setAttribute("style", `font-size: ${x}%`);
-            x--;
-        }
-    }
-    const film_infos = document.getElementsByClassName("film-info");
+    };
+    const film_infos = document.querySelectorAll(".film-info");
     for (let index = 0; index < film_infos.length; index++) {
         const info = film_infos[index];
-        let x = 1.05;
-        while (isOverflown(info)) {
-            info.setAttribute("style", `font-size: ${x}vw`);
-            x -= .05;
-        }
+        const id = info.getAttribute("data-film-id");
+        const poster = document.querySelector(`[data-film-id='${id}'] .film-poster-wrapper img `);
+        poster.onload = function () {
+            let x = 1.05;
+            while (isOverflown(info) && x > 0) {
+                info.setAttribute("style", `font-size: ${x}vw`);
+                x -= .05;
+            }
+        };
     }
 });
 function filter(films, film_wraps) {
@@ -142,19 +138,6 @@ format_tile?.addEventListener('click', function () {
         details_list[i]?.setAttribute("style", "transition: all 0s ease 0s;");
     }
     document.getElementById("list-css")?.setAttribute("href", "/css/tile_list-min.css");
-    const film_titles = document.getElementsByClassName("film-title");
-    for (let index = 0; index < film_titles.length; index++) {
-        const title = film_titles[index];
-        title.setAttribute("style", "transition: all 0.01s ease 0s;");
-        title.addEventListener('transitionend', () => {
-            let x = 125;
-            while (isOverflown(title)) {
-                title.setAttribute("style", `font-size: ${x}%`);
-                x--;
-            }
-            // title.removeEventListener('transitionend');
-        });
-    }
 });
 const format_large = document.getElementById('format-large-button');
 format_large?.addEventListener('click', function () {
